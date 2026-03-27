@@ -1,0 +1,94 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "../../../styles/abstracts/functions" as fn;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  padding: 24px;
+  border-bottom: 1px solid $border-block;
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 44px;
+  }
+
+  &__desc {
+    font-size: fn.rem(16px);
+    font-weight: 500;
+    line-height: 1.4;
+    padding: fn.rem(16px);
+    color: $text-muted;
+    background-color: $bg-inbox;
+    border: 1px solid $border-block;
+    border-radius: $radius-md;
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: fn.rem(16px);
+  font-weight: 500;
+  line-height: fn.rem(16px);
+  color: $text-muted;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 8px);
+    left: calc(50% - 12px);
+    opacity: 0;
+    pointer-events: none;
+    width: 36px;
+    height: 4px;
+    background-color: $neutral-800;
+    border-radius: $radius-full;
+    transform: translateX(-50%);
+    transition: all $transition;
+  }
+
+  &:hover {
+    &::after {
+      opacity: 1;
+      pointer-events: all;
+    }
+  }
+
+  &__count {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 fn.rem(6px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-full;
+    font-size: fn.rem(12px);
+    font-weight: 600;
+
+    color: $text-primary;
+    background-color: #e0e0e0;
+    border: 1px solid #dbdbdb;
+    box-shadow: $button-second-shadow-default;
+    margin-left: fn.rem(8px);
+  }
+}
+
+.linkActive {
+  color: $text-primary;
+
+  &::after {
+    opacity: 1;
+    pointer-events: all;
+  }
+}

@@ -1,0 +1,64 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "../../../styles/abstracts/functions" as fn;
+
+.formFloating {
+  position: relative;
+  width: 100%;
+
+  .input {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 14px;
+    line-height: 16px;
+    border: 1px solid $border-interactive;
+    border-radius: $radius-nm;
+    background: transparent;
+    color: $text-primary;
+    transition: all $transition;
+  }
+  .input:hover {
+    border-color: $field-border-hover;
+  }
+  .input:focus {
+    border-color: $field-border-focus;
+    outline: none;
+  }
+  .input:focus + .label,
+  .input:not(:placeholder-shown) + .label {
+    top: 0px;
+    left: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0 4px;
+    background-color: #fff;
+    color: $text-secondary;
+  }
+  .label {
+    position: absolute;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 14px;
+    color: $field-placeholder;
+    transition: all $transition;
+  }
+}
+
+.inputError {
+  border: 1px solid $field-border-error !important;
+}
+
+.fieldMessage {
+  position: absolute;
+  left: 6px;
+  bottom: -16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.fieldMessageError {
+  color: $text-error;
+}
+.fieldMessageInfo {
+  color: $text-primary;
+}

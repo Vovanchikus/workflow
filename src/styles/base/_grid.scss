@@ -1,0 +1,16 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/functions" as fn;
+
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 800px;
+  margin: 64px auto 64px auto;
+  padding: 0;
+}
+
+.main {
+  padding: 0 24px 32px;
+}

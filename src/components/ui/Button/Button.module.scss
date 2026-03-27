@@ -1,0 +1,86 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "../../../styles/abstracts/functions" as fn;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: $radius-full;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &.small {
+    font-size: fn.rem(12px);
+    font-weight: 500;
+    line-height: fn.rem(12px);
+    padding: fn.rem(6px) fn.rem(12px);
+  }
+  &.medium {
+    font-size: fn.rem(12px);
+    font-weight: 500;
+    line-height: fn.rem(12px);
+    padding: fn.rem(10px) fn.rem(16px);
+  }
+  &.large {
+    font-size: fn.rem(14px);
+    font-weight: 500;
+    line-height: fn.rem(16px);
+    padding: fn.rem(14px) fn.rem(24px);
+  }
+
+  &.primary {
+    color: $text-inverse;
+    background: $button-primary-bg-default;
+    box-shadow: $button-primary-shadow-default;
+    transition: all $transition;
+  }
+  &.primary:hover {
+    color: $text-inverse;
+    background: $button-primary-bg-hover;
+  }
+  &.primary:active {
+    background: $button-primary-bg-active;
+    box-shadow: $button-primary-shadow-active;
+  }
+  &.secondary {
+    color: $button-second-text;
+    background: $button-second-bg-default;
+    box-shadow: $button-second-shadow-default;
+  }
+  &.secondary:hover {
+    color: $button-second-text;
+    background: $button-second-bg-hover;
+  }
+  &.secondary:active {
+    background: $button-second-bg-active;
+  }
+}
+
+.btn.large > .startIcon {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  margin-right: 12px;
+}
+
+.btn.large > .endIcon {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  margin-left: 12px;
+}
+
+.large:has(.iconOnly) {
+  padding: 12px;
+}
+
+.btn.large > .iconOnly {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  svg {
+    margin: 0;
+  }
+}

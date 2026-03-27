@@ -1,0 +1,94 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "../../../styles/abstracts/functions" as fn;
+
+.root {
+  position: relative;
+  display: inline-block;
+}
+
+.inputBox {
+  width: fit-content;
+  padding: 16px 24px;
+  border: 1px solid $border-interactive;
+  border-radius: $radius-nm;
+  background: transparent;
+}
+
+.segmentInput {
+  width: 36px;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  border: none;
+  background: transparent;
+  color: $text-primary;
+  font-size: 14px;
+}
+.segmentInput:focus {
+  outline: none;
+}
+
+.segmentSep {
+  font-weight: 600;
+  color: $text-muted;
+}
+
+.list {
+  height: 160px; /* ~ h-40 */
+  overflow-y: auto;
+  border-radius: $radius-sm;
+  border: 1px solid $border-interactive;
+  background: $bg-box;
+}
+
+.trigger {
+  display: inline-block;
+}
+
+.triggerLabel {
+  margin-right: 8px;
+  color: $text-primary;
+}
+
+.triggerIcon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.popoverContent {
+  width: 100%;
+}
+
+.popoverInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid $border-interactive;
+  border-radius: $radius-sm;
+  color: $text-primary;
+}
+
+.item {
+  padding: 6px 8px;
+  text-align: center;
+  cursor: pointer;
+  color: $text-muted;
+}
+.item:hover {
+  background: $neutral-800;
+}
+.selected {
+  background: $neutral-800;
+  color: $text-inverse;
+  font-weight: 600;
+}
+
+.wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.placeholder {
+  font-size: fn.rem(12px);
+  font-weight: 500;
+}

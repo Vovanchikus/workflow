@@ -1,0 +1,132 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "../../../styles/abstracts/functions" as fn;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    font-size: fn.rem(16px);
+    font-weight: 600;
+
+    svg {
+      margin-right: 8px;
+    }
+  }
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 12px 12px 24px;
+  border: 1px solid $border-interactive;
+  border-radius: 48px $radius-full $radius-full 48px;
+  transition: all $transition;
+
+  &:hover {
+    border-color: $field-border-hover;
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__buttons {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__name {
+    font-size: fn.rem(16px);
+    font-weight: 500;
+    line-height: 1;
+    color: $text-primary;
+  }
+
+  &__time {
+    font-size: fn.rem(14px);
+    font-weight: 600;
+    line-height: 1;
+    color: $text-secondary;
+
+    &.deadline {
+      color: $text-error;
+    }
+  }
+}
+
+:global(.is-done) {
+  text-decoration: line-through;
+  color: $text-muted;
+}
+
+:global(.is-success) {
+  text-decoration: none;
+  color: $text-success;
+  font-weight: 600;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__title {
+    font-size: fn.rem(18px);
+    font-weight: 600;
+    line-height: fn.rem(18px);
+    color: $text-primary;
+    text-transform: uppercase;
+  }
+}
+
+.subBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  strong {
+    display: flex;
+    align-items: center;
+  }
+
+  svg {
+    margin-right: 8px;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  &__dayLabel {
+    display: flex;
+    align-items: center;
+    color: $text-primary;
+  }
+}
+
+.tabActive {
+  color: $text-primary !important;
+
+  &::after {
+    opacity: 1 !important;
+    pointer-events: all !important;
+  }
+}
